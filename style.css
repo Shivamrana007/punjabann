@@ -1,0 +1,187 @@
+:root {
+    --bg-black: #050505;
+    --baby-pink: #FFB7CE;  /* The main Baby Pink color */
+    --deep-pink: #FF69B4;  /* Accents */
+    --glass-bg: rgba(20, 20, 20, 0.85); /* Dark transparent background */
+    --glass-border: rgba(255, 183, 206, 0.3); /* Baby pink border */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--baby-pink);
+    font-family: 'Nunito', sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Prevents body scroll, we scroll inside pages */
+}
+
+/* --- 1. Background --- */
+.bg-black-theme {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2;
+    background: radial-gradient(circle at center, #1a0a10 0%, #000000 100%);
+}
+
+#floating-hearts-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: -1;
+}
+
+/* --- 2. Page Layout (THE FIX FOR SCROLLING) --- */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* This enables scrolling for each page individually */
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+    /* Flex to center content if it's small, but allow scroll if tall */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* Transition Effects */
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.95);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    
+    z-index: 10;
+}
+
+/* This wrapper ensures content doesn't get stuck at the top */
+.content-wrapper {
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.page.exit {
+    opacity: 0;
+    transform: scale(1.05);
+}
+
+/* --- 3. Glass Card Styling --- */
+.glass-container {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 30px 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    margin: auto; /* Centers in wrapper */
+}
+
+/* --- 4. Typography --- */
+h1, h2, h3 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--baby-pink);
+    margin-bottom: 15px;
+}
+
+h1 { font-size: 2rem; }
+.highlight-text { color: var(--deep-pink); text-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+.baby-pink-text { color: var(--baby-pink); }
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e0e0e0; /* Off-white for readability against black */
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.script-text {
+    font-family: 'Sacramento', cursive;
+    font-size: 1.8rem;
+    color: var(--deep-pink);
+    margin: 10px 0;
+}
+
+.hinglish-box {
+    background: rgba(255, 183, 206, 0.1);
+    border-left: 3px solid var(--deep-pink);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    margin-bottom: 20px;
+}
+.hinglish-box p {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #ddd;
+    margin: 0;
+}
+
+/* --- 5. Images --- */
+.img-wrapper { margin-bottom: 20px; }
+.rounded-img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid var(--deep-pink);
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+}
+.glow { animation: pulseGlow 2s infinite; }
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 5px var(--deep-pink); }
+    50% { box-shadow: 0 0 20px var(--deep-pink); }
+    100% { box-shadow: 0 0 5px var(--deep-pink); }
+}
+
+/* --- 6. Buttons --- */
+.pink-btn {
+    background-color: var(--baby-pink);
+    color: #000; /* Black text for contrast */
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: transform 0.1s;
+    box-shadow: 0 4px 10px rgba(255, 183, 206, 0.3);
+}
+.pink-btn:active { transform: scale(0.95); }
+
+.pink-btn.outline {
+    background: transparent;
+    border: 2px solid var(--baby-pink);
+    color: var(--baby-pink);
+}
+
+.btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+
+/* --- 7. Animations --- */
+.styled-emoji { font-size: 3.5rem; margin-bottom: 10px; display: block; }
+.bounce { animation: bounce 2s infinite; }
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
